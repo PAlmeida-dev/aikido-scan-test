@@ -1,0 +1,11 @@
+logLevel: info
+rtsp: yes
+rtspTransports: [tcp]
+
+paths:
+  "~^snl/live/([^/]+)/src$": {}
+
+  "~^snl/live/([^/]+)/(1|2|3)$":
+    runOnDemand: /bin/sh -lc 'sh /config/profile.sh "$G1" "$G2" "$MTX_PATH" "$RTSP_PORT"'
+    runOnDemandRestart: yes
+    runOnDemandCloseAfter: 15s

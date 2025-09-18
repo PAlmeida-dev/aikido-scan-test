@@ -1,0 +1,44 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    environment:
+      - MTX_RTSPTRANSPORTS=tcp
+    ports:
+      - "8554:8554"
+      - "1935:1935"
+      - "8888:8888"
+    volumes:
+      - ./mediamtx:/config:ro
+    command: ["/config/mediamtx.yml"]
+    restart: unless-stopped
+
+  ffmpeg_streams:
+    build:
+      context: ./ffmpeg
+    depends_on:
+      - mediamtx
+    volumes:
+      - ../videos:/videos:ro    
+      - ./outputs:/outputs
+    environment:
+      - REPEAT_PER_FILE=1
+      - USE_HLS=0
+      - USE_COPY=0
+      - VBITRATE=1200k
+      - ABITRATE=128k
+      - PRESET=veryfast
+      - USE_SUBSTREAMS=0
+      - PUBLIC_HOST=localhost  
+    restart: unless-stopped
+  onvif_virtual:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+ 
+    ports:
+    - "8001:8001"
+    - "3702:3702/udp"  
+    volumes:
+    - ./server/config/devices.yaml:/app/config/devices.yaml:ro
+    depends_on: [mediamtx]
+    restart: unless-stopped

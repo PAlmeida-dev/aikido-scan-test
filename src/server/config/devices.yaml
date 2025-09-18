@@ -1,0 +1,27 @@
+server:
+  listen_http: ":8001"                                    
+  xaddr_base: "http://localhost:8001"  
+  manufacturer: "WEG S.A"
+  model: "IP-H022-B11"
+  firmware: "v4.4.1206.1006.332.0.6.25.6"
+
+devices: 
+  - id: cam8882
+    name: "SimCam-8882"
+    serial: "8882"
+    base_path: "/cam/8882"
+    profiles:
+      - { token: main, name: "Main", rtsp: "rtsp://localhost:8554/snl/live/8882/1" }
+      - { token: sub,  name: "Sub",  rtsp: "rtsp://localhost:8554/snl/live/8882/2" }
+      - { token: low,  name: "Low",  rtsp: "rtsp://localhost:8554/snl/live/8882/3" }
+
+  - id: cam8883
+    name: "SimCam-8883"
+    serial: "8883"
+    base_path: "/cam/8883"
+    profiles:
+      - { token: main, name: "Main", rtsp: "rtsp://localhost:8554/snl/live/8883/1" }
+      - { token: sub,  name: "Sub",  rtsp: "rtsp://localhost:8554/snl/live/8883/2" }
+      - { token: low,  name: "Low",  rtsp: "rtsp://localhost:8554/snl/live/8883/3" }
+
+  
